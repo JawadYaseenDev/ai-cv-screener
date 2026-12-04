@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Shortlist · AI CV Screener{% endblock %}
+{% block body %}
+<h1>Ranked shortlist</h1>
+<p class="sub">Every CV is scored against the job description by an LLM with a fixed rubric. Highest score first.
+{% if sheets %}Also synced to Google Sheets.{% else %}<span class="muted">(Google Sheets sync is off: set SHEETS_WEBHOOK_URL.)</span>{% endif %}</p>
+<div class="tabs">{% for j in jobs %}<a href="/dashboard?job={{ j.id }}" class="{{ 'on' if j.id == job }}">{{ j.title }}</a>{% endfor %}</div>
+<div class="stats">
+  <div class="stat"><b>{{ rows|length }}</b><span class="muted">CVs screened</span></div>
+  <div class="stat"><b style="color:var(--green)">{{ counts.shortlist }}</b><span class="muted">Shortlist (75+)</span></div>
+  <div class="stat"><b style="color:var(--amber)">{{ counts.maybe }}</b><span class="muted">Maybe (60–74)</span></div>
+  <div class="stat"><b style="color:var(--red)">{{ counts.reject }}</b><span class="muted">Reject (&lt;60)</span></div>
+</div>
+<div class="card" style="padding:8px 12px;overflow-x:auto">
+<table>
+  <thead><tr><th>#</th><th>Score</th><th>Candidate</th><th class="hide-sm">Matched skills</th><th class="hide-sm">Missing must-haves</th><th>Recruiter summary</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td class="muted">{{ loop.index }}</td>
+    <td><div class="score">{{ r.overall_score }}</div><span class="pill {{ r.recommendation }}">{{ r.recommendation }}</span></td>
+    <td><b>{{ r.candidate_name }}</b><br><span class="muted">{{ r.years_experience|int if r.years_experience is not none else '?' }} yrs · {{ r.source }}</span></td>
+    <td class="chips hide-sm">{% for s in r.matched_skills[:6] %}<span>{{ s }}</span>{% endfor %}</td>
+    <td class="chips miss hide-sm">{% for s in r.missing_must_haves[:4] %}<span>{{ s }}</span>{% else %}<span class="muted" style="background:none">none</span>{% endfor %}</td>
+    <td style="max-width:340px">{{ r.summary }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted" style="padding:24px">No CVs yet. <a href="/">Submit one</a> or run <code>python scripts/run_batch.py</code>.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<form method="post" action="/reset" style="margin-top:14px" onsubmit="return confirm('Clear the local demo data?')"><button class="ghost">Clear demo data</button></form>
+{% endblock %}

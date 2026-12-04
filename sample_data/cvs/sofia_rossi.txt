@@ -1,0 +1,20 @@
+Sofia Rossi
+Backend Developer | Milan, Italy | sofia_rossi@example.com
+
+SUMMARY
+Backend developer, 3 years at an early-stage startup.
+
+EXPERIENCE
+Backend Developer, Pastaio (startup) (2022 - now)
+- CRUD APIs with FastAPI
+- PostgreSQL with SQLAlchemy
+- Docker Compose setup
+- Git, small team
+
+SKILLS
+Python, FastAPI, SQLAlchemy, PostgreSQL, Docker, Git
+
+EDUCATION
+Laurea in Ingegneria Informatica, 2021
+
+(Synthetic CV generated for testing. This person is fictional.)

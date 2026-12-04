@@ -1,0 +1,16 @@
+file,job_id,expected,name
+amara_okafor.pdf,python-backend-engineer,shortlist,Amara Okafor
+lukas_brandt.pdf,python-backend-engineer,shortlist,Lukas Brandt
+priya_raman.docx,python-backend-engineer,shortlist,Priya Raman
+tomasz_nowak.pdf,python-backend-engineer,shortlist,Tomasz Nowak
+daniel_mensah.pdf,python-backend-engineer,maybe,Daniel Mensah
+sofia_rossi.txt,python-backend-engineer,maybe,Sofia Rossi
+kenji_watanabe.pdf,python-backend-engineer,reject,Kenji Watanabe
+hannah_clarke.pdf,python-backend-engineer,reject,Hannah Clarke
+marco_silva.pdf,python-backend-engineer,reject,Marco Silva
+elena_petrova.pdf,python-backend-engineer,reject,Elena Petrova
+omar_haddad.pdf,python-backend-engineer,reject,Omar Haddad
+grace_liu.pdf,python-backend-engineer,maybe,Grace Liu
+chloe_bennett.pdf,recruitment-coordinator,shortlist,Chloe Bennett
+ahmed_raza.pdf,recruitment-coordinator,maybe,Ahmed Raza
+ryan_doyle.pdf,recruitment-coordinator,reject,Ryan Doyle

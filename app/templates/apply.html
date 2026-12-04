@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Apply · AI CV Screener{% endblock %}
+{% block body %}
+<div class="card" style="max-width:560px;margin:auto">
+  <h1>Apply for a role</h1>
+  <p class="sub">Upload your CV. You'll get a confirmation email within a minute.</p>
+  <form method="post" action="/apply" enctype="multipart/form-data" onsubmit="this.querySelector('button').textContent='Screening…';this.querySelector('button').disabled=true">
+    <label for="job_id">Role</label>
+    <select id="job_id" name="job_id" required>
+      {% for j in jobs %}<option value="{{ j.id }}">{{ j.title }}</option>{% endfor %}
+    </select>
+    <label for="name">Full name</label>
+    <input id="name" name="name" required autocomplete="name">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required autocomplete="email">
+    <label for="cv">CV (PDF, DOCX or TXT, max 5 MB)</label>
+    <input id="cv" name="cv" type="file" accept=".pdf,.docx,.txt,.md" required>
+    <p style="margin-top:22px"><button type="submit">Submit application</button></p>
+  </form>
+</div>
+{% endblock %}
