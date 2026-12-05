@@ -15,20 +15,22 @@ An automated first pass:
 4. The recruiter gets a ranked dashboard (and a self-sorting Google Sheet) with matched skills, missing must-haves and a two-line summary per candidate.
 5. Every candidate gets an acknowledgement email.
 
-## Results (real test runs, 4 Dec 2026)
+## Results (real test runs, 4–5 Dec 2026)
 Test set: 15 synthetic CVs in PDF, DOCX and TXT across 2 sample jobs (Python Backend Engineer, Recruitment Coordinator). I labelled each CV shortlist / maybe / reject by hand before the first run.
 
 | Measure | Result |
 |-|-|
-| Agreement with hand-set tiers | **13/15** (run 2), **12/15** (run 3) |
-| Every hand-labelled "shortlist" ranked above every "reject" | **Yes**, in both runs |
-| Median time per CV, end to end | **7.4–9.8 s** on Groq's free tier (includes rate-limit waits) |
+| Agreement with hand-set tiers | **13/15** (run 2), **12/15** (run 3), **12/15** (run 4) |
+| Every hand-labelled "shortlist" ranked above every "reject" | **Yes**, in runs 2–4 |
+| Median time per CV, end to end | **7.4–9.8 s** on Groq's free tier (includes rate-limit waits). Run 4, with Sheet and email on: **8.6 s**, max 10.5 s |
+| Google Sheet rows written (run 4) | **15/15** |
+| Acknowledgement emails sent (run 4) | **15/15**, all redirected to my own inbox (demo mode) |
 | Tokens per CV | ~1,600 |
 | Offline tests | 7/7 passing |
 
-**What went wrong first, and the fix:** in run 1 the model marked 4 qualified candidates as missing "code review" just because the CV didn't contain those words, and the hard rule turned them into rejects (8/12). I rewrote the rubric so "missing" means no evidence at all, direct or indirect. Runs 2 and 3 have no qualified candidate rejected. The remaining misses are borderline "maybe" CVs (scores 55–75), which is why the dashboard shows the reasons for a human to check.
+**What went wrong first, and the fix:** in run 1 the model marked 4 qualified candidates as missing "code review" just because the CV didn't contain those words, and the hard rule turned them into rejects (8/12). I rewrote the rubric so "missing" means no evidence at all, direct or indirect. Runs 2–4 have no qualified candidate rejected. The remaining misses are borderline "maybe" CVs (scores 55–78), which is why the dashboard shows the reasons for a human to check.
 
-**Not yet measured:** the Google Sheet write and the acknowledgement email. The code is finished, but they need the Apps Script deployed on a Google account. This section gets updated after that test.
+The Sheet and email steps run through a Google Apps Script web app, tested live on 5 Dec 2026.
 
 ## Screenshots
 - `docs/screenshots/3-dashboard-backend.png`: ranked shortlist with reasons

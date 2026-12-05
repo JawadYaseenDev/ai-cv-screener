@@ -30,13 +30,13 @@ flowchart LR
 ## Results from my own test runs
 15 **synthetic** CVs (fictional people, PDF/DOCX/TXT) across 2 sample jobs. I set each CV's expected tier by hand before running the model.
 
-| | Run 2 | Run 3 |
-|-|-|-|
-| Agreement with my hand-set tiers | **13/15** | **12/15** |
-| Every "shortlist" CV ranked above every "reject" | yes | yes |
-| Median time per CV (Groq free tier) | 9.8 s | 7.4 s |
+| | Run 2 | Run 3 | Run 4 (Sheet + email on) |
+|-|-|-|-|
+| Agreement with my hand-set tiers | **13/15** | **12/15** | **12/15** |
+| Every "shortlist" CV ranked above every "reject" | yes | yes | yes |
+| Median time per CV (Groq free tier) | 9.8 s | 7.4 s | 8.6 s |
 
-All disagreements were borderline "maybe" candidates (scores 55–75). Full log, including the first run and the prompt fix it led to: [results/RUNS.md](results/RUNS.md).
+All disagreements were borderline "maybe" candidates (scores 55–78). In run 4 all 15 rows were written to the Google Sheet and all 15 acknowledgement emails were sent (redirected to my own inbox). Full log, including the first run and the prompt fix it led to: [results/RUNS.md](results/RUNS.md).
 
 ## Run it
 ```bash
